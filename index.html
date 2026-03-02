@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HORS-LIGNE 2 | FINAL_CHAPTER</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHRleHQgeD0iNTAlIiB5PSIyNSUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJDb3VyaWVyIE5ldywgQ291cmllciwgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI4IiBmaWxsPSJibGFjayI+SE9SUzwvdGV4dD48bGluZSB4MT0iNSIgeTE9IjUwJSIgeDI9IjExIiB5Mj0iNTAlIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNSIgLz48dGV4dCB4PSI1MCUiIHk9Ijc1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkNvdXJpZXIgTmV3LCBDb3VyaWVyLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjgiIGZpbGw9ImJsYWNrIj5MSUdORTwvdGV4dD48L3N2Zz4=">
+
+    <style>
+        :root {
+            --bg-color: #020202;
+            --text-color: #d1d1d1;
+            --accent-color: #ff0000;
+            --glitch-cyan: #00ffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+        }
+
+        /* EFFET DE SCANLINE */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 2px 100%;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 900;
+            background: rgba(0,0,0,0.9);
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .logo-box { color: var(--accent-color); font-weight: bold; font-size: 1.2rem; }
+
+        .btn-access {
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-color);
+            transition: transform 0.2s;
+        }
+
+        .btn-access:hover { transform: scale(1.1); }
+
+        section { padding: 100px 10vw; border-bottom: 1px solid #111; }
+
+        .glitch-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--accent-color);
+            text-align: center;
+            text-shadow: 3px 0 var(--glitch-cyan);
+            animation: glitch-anim 0.3s infinite alternate;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(1px, 1px); }
+            100% { transform: translate(-1px, -1px); }
+        }
+
+        .file-card {
+            background: #080808;
+            border: 1px solid #222;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .status-dead { color: #444; text-decoration: line-through; }
+
+        /* LISEUSE */
+        #liseuse {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 2000;
+            padding: 60px 10vw;
+            overflow-y: scroll;
+        }
+
+        .close-liseuse {
+            position: fixed;
+            top: 20px; right: 40px;
+            color: var(--accent-color);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #contenu-livre {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #bbb;
+        }
+
+        .highlight { color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">HORS-LIGNE // V2</div>
+        <button class="btn-access" onclick="demanderCode()">LIRE DANS L'ÉCRAN</button>
+    </header>
+
+    <section>
+        <h1 class="glitch-title">HORS-LIGNE 2</h1>
+        <p style="text-align: center; color: #555; letter-spacing: 5px;">L'EFFACEMENT FINAL</p>
+    </section>
+
+    <section>
+        <h2 class="highlight">ARCHIVES DES SUJETS :</h2>
+        <div class="file-card">
+            <p class="status-dead">NOM: LÉO // STATUS: FRAGMENTÉ</p>
+        </div>
+        <div class="file-card">
+            <p class="status-dead">NOM: MARC // STATUS: ARCHIVÉ (SYSTÈME)</p>
+        </div>
+        <div class="file-card">
+            <p>NOM: EMMA // STATUS: <span style="color:var(--glitch-cyan)">INTERFACE_ACTIVE</span></p>
+        </div>
+    </section>
+
+    <div id="liseuse">
+        <span class="close-liseuse" onclick="finalCrash()">[X] FERMER LA SESSION</span>
+        <div id="contenu-livre">
+            <h1 class="highlight">HORS-LIGNE 2 : LE MANUSCRIT FINAL</h1>
+            <hr style="border-color: #222; margin: 20px 0;">
+            
+            <p><strong>[INTRO]</strong> L'Administrateur ne se cache plus. La ville entière devient une extension du Cloud Noir...</p>
+            <br>
+            <p><strong>[LE SECRET]</strong> Emma arrive au sommet du Gratte-Ciel Serveur. Elle découvre que l'Administrateur est le recyclage de toutes les données supprimées depuis l'invention d'Internet.</p>
+            <br>
+            <p><strong>[L'HÉMORRAGIE]</strong> Pour l'arrêter, Emma subit l'effacement. Elle oublie le nom de ses parents, puis son propre visage. Elle devient une silhouette de fils de fer.</p>
+            <br>
+            <p><strong>[LE SACRIFICE]</strong> Au centre du vide blanc, elle trouve la vieille console. "9788422230422". Elle comprend : pour sauver le monde, elle doit devenir la nouvelle Administratrice. Elle doit rester seule pour tout reconstruire, pixel par pixel.</p>
+            <br>
+            <p class="highlight"><strong>"Je ne suis plus Hors-Ligne. Je suis la Ligne."</strong></p>
+            <br>
+            <p style="text-align: center;">--- FIN DU TOME 2 ---</p>
+            <br>
+            <p style="text-align: center; color: var(--accent-color); font-weight: bold;">[ APPUYEZ SUR FERMER POUR REBOOTER LA RÉALITÉ ]</p>
+        </div>
+    </div>
+
+    <script>
+        function demanderCode() {
+            const code = "9788422230422";
+            let essai = prompt("ENTRER LE CODE D'ACCÈS (ISBN) :");
+            if (essai === code) {
+                document.getElementById('liseuse').style.display = "block";
+                document.body.style.overflow = "hidden";
+            } else if (essai !== null) {
+                alert("ACCÈS REFUSÉ. SYSTÈME CORROMPU.");
+            }
+        }
+
+        function finalCrash() {
+            document.body.innerHTML = `
+                <div style="background:white; color:black; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Courier New'; text-align:center; padding:20px;">
+                    <h1 style="font-size:3rem; margin-bottom: 20px;">[ REBOOT RÉUSSI ]</h1>
+                    <p>Le fichier HORS-LIGNE a été supprimé de votre mémoire.</p>
+                    <p style="margin-top:20px; color:#666;">ID_SESSION : TERMINEE // STATUS : MONDE_REINITIALISE</p>
+                    <br><br>
+                    <button onclick="window.location.reload()" style="padding:15px 30px; border:2px solid black; background:none; cursor:pointer; font-weight:bold;">REDÉMARRER LA RÉALITÉ</button>
+                </div>
+            `;
+            document.body.style.backgroundColor = "white";
+        }
+    </script>
+</body>
+</html>
